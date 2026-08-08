@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[Your Name] — Investment Banking, Sustainable Finance &amp; Fintech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0B2340;
+    --navy-2: #16345C;
+    --navy-3: #1F4270;
+    --amber: #C89A46;
+    --amber-2: #E0B563;
+    --amber-soft: #F4E7C8;
+    --teal: #2F5D53;      /* secondary accent for variety on icons/tags */
+    --paper: #FFFFFF;
+    --sky: #EEF3F8;
+    --sky-2: #E4ECF4;
+    --ink: #14202F;
+    --slate: #616C7A;
+    --rule: rgba(11,35,64,0.09);
+    --nav-h: 84px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:'IBM Plex Sans', sans-serif; line-height:1.62; -webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:600; margin:0; letter-spacing:-0.015em;}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); font-weight:500;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 40px;}
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+  .img-slot{
+    background:
+      linear-gradient(155deg, rgba(11,35,64,0.08), transparent 55%),
+      repeating-linear-gradient(135deg, rgba(11,35,64,0.045) 0 2px, transparent 2px 14px),
+      linear-gradient(180deg, #E8EDF2, #DCE3EA);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--slate); font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem; text-align:center; position:relative;
+  }
+
+  @keyframes floaty{
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-10px) rotate(6deg);}
+  }
+  @keyframes floaty2{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(8px);}
+  }
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---- NAV ---- */
+  header.site-nav{position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--rule);}
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:20px 40px; max-width:1180px; margin:0 auto;}
+  .brand-mark{font-family:'IBM Plex Mono', monospace; font-size:0.85rem; letter-spacing:0.06em; color:var(--navy); display:flex; align-items:baseline; gap:8px; font-weight:500;}
+  .brand-mark .dot{color:var(--amber);}
+  nav.links{display:flex; gap:36px;}
+  nav.links a{font-size:0.88rem; text-decoration:none; color:var(--slate); font-weight:500; transition:color 0.2s;}
+  nav.links a:hover, nav.links a:focus-visible{color:var(--navy);}
+  @media (max-width:800px){ nav.links{display:none;} }
+  .nav-cta{font-size:0.82rem; font-weight:600; background:var(--navy); border-radius:999px; padding:11px 24px; text-decoration:none; color:#fff; transition:transform 0.2s, box-shadow 0.2s;}
+  .nav-cta:hover, .nav-cta:focus-visible{transform:translateY(-1px); box-shadow:0 8px 20px rgba(11,35,64,0.28);}
+
+  /* ---- HERO: mesh gradient bg, layered photo card, richer shapes ---- */
+  .hero{padding:24px 0 110px; position:relative; overflow:hidden;}
+  .hero::before{
+    content:''; position:absolute; top:-260px; right:-220px;
+    width:640px; height:640px; border-radius:50%;
+    background:radial-gradient(circle, var(--amber-soft) 0%, rgba(244,231,200,0) 68%);
+    z-index:0;
+  }
+  .hero::after{
+    content:''; position:absolute; bottom:-200px; left:-180px;
+    width:460px; height:460px; border-radius:50%;
+    background:radial-gradient(circle, var(--sky-2) 0%, rgba(228,236,244,0) 70%);
+    z-index:0;
+  }
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:48px; align-items:center; position:relative; z-index:2;}
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+
+  .badge{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--sky); border:1px solid var(--sky-2);
+    border-radius:999px; padding:7px 16px 7px 8px;
+    font-size:0.78rem; color:var(--navy); font-weight:500;
+    margin-bottom:26px;
+    animation:fadeUp 0.6s ease both;
+  }
+  .badge .live-dot{width:8px; height:8px; border-radius:50%; background:#3F7A54; box-shadow:0 0 0 3px rgba(63,122,84,0.18);}
+
+  .hero-hey{font-size:1rem; color:var(--slate); margin-bottom:12px; animation:fadeUp 0.6s ease 0.05s both;}
+  .hero h1{font-size:3.4rem; line-height:1.1; color:var(--navy); animation:fadeUp 0.6s ease 0.1s both;}
+  .hero h1 .accent{color:var(--amber); position:relative; white-space:nowrap;}
+  .hero h1 .accent svg{position:absolute; left:0; bottom:-10px; width:100%; height:10px;}
+  @media (max-width:640px){ .hero h1{font-size:2.3rem;} }
+  .hero p.lede{margin-top:22px; max-width:440px; color:var(--slate); font-size:1.05rem; animation:fadeUp 0.6s ease 0.15s both;}
+  .hero-actions{display:flex; align-items:center; gap:22px; margin-top:34px; flex-wrap:wrap; animation:fadeUp 0.6s ease 0.2s both;}
+  .hero-cta{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--navy); color:#fff; border-radius:999px;
+    padding:16px 32px; text-decoration:none; font-weight:600; font-size:0.94rem;
+    box-shadow:0 14px 30px rgba(11,35,64,0.22);
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .hero-cta:hover, .hero-cta:focus-visible{transform:translateY(-2px); box-shadow:0 18px 36px rgba(11,35,64,0.3);}
+  .hero-secondary{font-size:0.9rem; font-weight:600; color:var(--navy); text-decoration:none; border-bottom:1.5px solid var(--amber); padding-bottom:2px;}
+
+  .hero-visual{position:relative;}
+  .hero-photo-box{
+    background:linear-gradient(160deg, var(--sky) 0%, var(--sky-2) 100%);
+    border-radius:36px; padding:22px; position:relative;
+    box-shadow:0 40px 80px -20px rgba(11,35,64,0.25);
+  }
+  .hero-photo-box .img-slot{border-radius:26px; aspect-ratio:4/4.7; width:100%; box-shadow:inset 0 0 0 1px rgba(11,35,64,0.06);}
+  .float-shape{position:absolute; z-index:3; pointer-events:none;}
+  .fs1{top:-22px; left:-22px; width:40px; height:40px; color:var(--amber); animation:floaty 5s ease-in-out infinite;}
+  .fs2{bottom:26px; left:-30px; width:22px; height:22px; color:var(--navy); animation:floaty2 4.2s ease-in-out infinite;}
+  .fs3{top:38%; right:-24px; width:18px; height:18px; color:var(--amber); animation:floaty 4.6s ease-in-out infinite 0.4s;}
+  .stat-chip{
+    position:absolute; bottom:-26px; right:-18px;
+    background:#fff; border-radius:18px; padding:14px 20px 14px 16px;
+    box-shadow:0 20px 40px -12px rgba(11,35,64,0.22);
+    display:flex; align-items:center; gap:12px;
+    z-index:4;
+  }
+  @media (max-width:500px){ .stat-chip{right:-4px; bottom:-20px; padding:12px 16px;} }
+  .stat-chip .spark{flex:none;}
+  .stat-chip .spark path.line{fill:none; stroke:var(--amber); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;}
+  .stat-chip .spark path.fill{fill:url(#sparkFill); stroke:none;}
+  .stat-chip .spark circle{fill:var(--amber);}
+  .stat-chip .num{font-family:'Fraunces', serif; font-weight:600; font-size:1rem; color:var(--navy); position:relative;}
+  .stat-chip .lab{font-size:0.68rem; color:var(--slate); margin-top:1px;}
+
+  /* ---- Ticker ---- */
+  .ticker{border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); background:var(--sky); overflow:hidden; white-space:nowrap; padding:13px 0;}
+  .ticker-track{display:inline-flex; gap:52px; animation:scroll-left 34s linear infinite; font-family:'IBM Plex Mono', monospace; font-size:0.75rem; color:var(--slate);}
+  @keyframes scroll-left{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+  .ticker-track span b{color:var(--navy);}
+  .ticker-track span .up{color:#3F7A54;}
+
+  section{padding:104px 0; scroll-margin-top:calc(var(--nav-h) - 104px + 16px);}
+  .section-head{margin-bottom:52px;}
+  .section-head .eyebrow{margin-bottom:10px;}
+  .section-head h2{font-size:2.15rem; color:var(--navy);}
+  /* Tighter gap under "The Detail" heading, above the company tabs */
+  #experience-detail .section-head{margin-bottom:22px;}
+  /* More breathing room under "What I bring to the table", above the cards */
+  #skills .section-head{margin-bottom:80px;}
+
+  /* ---- Expertise cards: colored icon circles, better hover ---- */
+  .expertise-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:26px;}
+  @media (max-width:900px){ .expertise-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .expertise-grid{grid-template-columns:1fr;} }
+  .expertise-card{
+    background:#fff; border:1px solid var(--rule); border-radius:20px; padding:30px 26px;
+    transition:transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .expertise-card:hover{transform:translateY(-6px); box-shadow:0 24px 48px -12px rgba(11,35,64,0.16); border-color:transparent;}
+  .expertise-icon{
+    width:50px; height:50px; border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:20px; font-family:'IBM Plex Mono', monospace; font-size:0.82rem; font-weight:500;
+    color:#fff;
+  }
+  .expertise-card:nth-child(1) .expertise-icon{background:linear-gradient(155deg, var(--navy-3), var(--navy));}
+  .expertise-card:nth-child(2) .expertise-icon{background:linear-gradient(155deg, var(--amber-2), var(--amber));}
+  .expertise-card:nth-child(3) .expertise-icon{background:linear-gradient(155deg, var(--teal), #1E3E37);}
+  .expertise-card:nth-child(4) .expertise-icon{background:linear-gradient(155deg, var(--navy-3), var(--navy));}
+  .expertise-card h3{font-size:1.08rem; font-weight:600; margin-bottom:9px;}
+  .expertise-card p{font-size:0.89rem; color:var(--slate); margin:0;}
+
+  /* ---- About ---- */
+  .about-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:64px; align-items:center;}
+  @media (max-width:850px){ .about-grid{grid-template-columns:1fr;} }
+  .about-visual{position:relative;}
+  .about-visual::before{
+    content:''; position:absolute; top:7%; left:9%; width:88%; height:88%;
+    background:linear-gradient(155deg, var(--navy-3), var(--navy)); border-radius:30px; z-index:0;
+    clip-path: polygon(0 0, 100% 0, 100% 82%, 76% 100%, 0 100%);
+  }
+  .about-visual .img-slot{position:relative; z-index:1; border-radius:26px; aspect-ratio:4/4.8; margin-left:-6%; box-shadow:0 30px 60px -16px rgba(11,35,64,0.3);}
+  .about-visual .dots{
+    position:absolute; z-index:2; top:-18px; right:6%;
+    width:80px; height:80px;
+    background-image:radial-gradient(var(--amber) 2px, transparent 2px);
+    background-size:12px 12px;
+    opacity:0.6;
+  }
+  .about-copy p{color:var(--ink); font-size:1.02rem;}
+  .about-copy p + p{margin-top:16px;}
+  .stat-row{display:flex; gap:36px; margin-top:32px; flex-wrap:wrap;}
+  .stat .num{font-family:'Fraunces', serif; font-size:1.7rem; color:var(--navy); font-weight:600;}
+  .stat .label{font-size:0.79rem; color:var(--slate); margin-top:3px;}
+
+  /* ---- Portfolio ---- */
+  .portfolio-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:24px; flex-wrap:wrap; gap:20px;}
+  .portfolio-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:30px;}
+  @media (max-width:900px){ .portfolio-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:600px){ .portfolio-grid{grid-template-columns:1fr;} }
+  .portfolio-card{
+    border-radius:22px; overflow:hidden; border:1px solid var(--rule); background:#fff;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .portfolio-card:hover{transform:translateY(-6px); box-shadow:0 28px 56px -16px rgba(11,35,64,0.2);}
+  .portfolio-card .thumb{position:relative; overflow:hidden;}
+  .portfolio-card .img-slot{aspect-ratio:4/3; border-radius:0; transition:transform 0.4s ease;}
+  .portfolio-card:hover .img-slot{transform:scale(1.04);}
+  .portfolio-card .cat-pill{
+    position:absolute; top:14px; left:14px; z-index:2;
+    background:rgba(255,255,255,0.92); backdrop-filter:blur(4px);
+    font-family:'IBM Plex Mono', monospace; font-size:0.64rem; letter-spacing:0.05em; text-transform:uppercase;
+    color:var(--navy); padding:6px 12px; border-radius:999px;
+  }
+  .portfolio-body{padding:24px;}
+  .portfolio-body h3{font-size:1.08rem; font-weight:600;}
+  .portfolio-body p{font-size:0.86rem; color:var(--slate); margin-top:9px;}
+  .portfolio-link{margin-top:18px; display:inline-flex; align-items:center; gap:7px; font-size:0.83rem; font-weight:600; color:var(--navy); text-decoration:none; transition:gap 0.2s ease, color 0.2s ease;}
+  .portfolio-link:hover, .portfolio-link:focus-visible{color:var(--amber); gap:11px;}
+  .portfolio-card:nth-child(1) .img-slot{background:linear-gradient(155deg, rgba(200,154,70,0.16), transparent 55%), repeating-linear-gradient(135deg, rgba(11,35,64,0.045) 0 2px, transparent 2px 14px), linear-gradient(180deg, #F4E7C8, #EBD9AE);}
+  .portfolio-card:nth-child(2) .img-slot{background:linear-gradient(155deg, rgba(47,93,83,0.16), transparent 55%), repeating-linear-gradient(135deg, rgba(11,35,64,0.045) 0 2px, transparent 2px 14px), linear-gradient(180deg, #DCE8E3, #C9DBD3);}
+  .portfolio-card:nth-child(3) .img-slot{background:linear-gradient(155deg, rgba(31,66,112,0.16), transparent 55%), repeating-linear-gradient(135deg, rgba(11,35,64,0.045) 0 2px, transparent 2px 14px), linear-gradient(180deg, #E2E9F1, #CDDAE9);}
+
+  /* ---- Testimonial ---- */
+  .testimonial{
+    background:linear-gradient(155deg, var(--sky) 0%, var(--sky-2) 100%);
+    border-radius:32px; padding:60px; display:grid; grid-template-columns:auto 1fr; gap:36px; align-items:center;
+    position:relative; overflow:hidden;
+  }
+  @media (max-width:700px){ .testimonial{grid-template-columns:1fr; padding:36px;} }
+  .testimonial .quote-mark{position:absolute; top:20px; right:36px; font-family:'Fraunces', serif; font-size:6rem; color:rgba(11,35,64,0.06); line-height:1; font-style:italic;}
+  .testimonial .img-slot{width:104px; height:104px; border-radius:50%; box-shadow:0 16px 32px -8px rgba(11,35,64,0.25);}
+  blockquote{margin:0; font-family:'Fraunces', serif; font-size:1.4rem; font-style:italic; color:var(--navy); line-height:1.5; position:relative; z-index:1;}
+  .quote-attr{margin-top:16px; font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--slate);}
+
+  /* ---- Footer ---- */
+  footer{background:linear-gradient(165deg, var(--navy-2), var(--navy)); color:#fff; padding:80px 0 40px; border-radius:36px 36px 0 0; margin-top:20px; position:relative; overflow:hidden;}
+  footer::before{content:''; position:absolute; top:-160px; right:-100px; width:360px; height:360px; border-radius:50%; background:radial-gradient(circle, rgba(200,154,70,0.18), transparent 70%);}
+  footer .foot-grid{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:32px; padding-bottom:44px; border-bottom:1px solid rgba(255,255,255,0.14); position:relative; z-index:1;}
+  footer h2{color:#fff; font-size:2.2rem; max-width:440px;}
+  footer .contact-list{display:flex; flex-direction:column; gap:13px;}
+  footer .contact-list a{text-decoration:none; color:var(--amber-soft); font-size:0.92rem; transition:color 0.2s;}
+  footer .contact-list a:hover{color:#fff;}
+  .foot-base{display:flex; justify-content:space-between; padding-top:26px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:rgba(255,255,255,0.5); flex-wrap:wrap; gap:10px; position:relative; z-index:1;}
+
+  /* ---- Experience timeline (signature element) ---- */
+  .experience{padding-top:88px;}
+  .exp-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; padding:10px 0 6px;}
+  .exp-row{position:relative; height:230px; min-width:720px; margin-top:8px;}
+  .exp-row::before{content:''; position:absolute; left:0; right:0; top:50%; height:2px; background:var(--rule); transform:translateY(-50%);}
+  .exp-node{position:absolute; top:50%; transform:translate(-50%,-50%); z-index:1; display:block; text-decoration:none; color:inherit;}
+  .exp-dot{width:15px; height:15px; border-radius:50%; background:#fff; border:3px solid var(--navy-3); display:block; transition:transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;}
+  .exp-node:hover .exp-dot, .exp-node:focus-visible .exp-dot{transform:scale(1.2); border-color:var(--amber); box-shadow:0 0 0 7px rgba(200,154,70,0.16);}
+  .exp-label{position:absolute; width:190px;}
+  .exp-label.center{left:50%; transform:translateX(-50%); text-align:center;}
+  .exp-label.left{left:0; text-align:left;}
+  .exp-label.right{right:0; text-align:right;}
+  .exp-label.above{bottom:calc(100% + 18px);}
+  .exp-label.below{top:calc(100% + 18px);}
+  .exp-date{display:block; font-family:'IBM Plex Mono', monospace; font-size:0.66rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--amber);}
+  .exp-role{display:block; font-size:0.82rem; color:var(--slate); margin-top:3px;}
+  .exp-company{display:block; font-family:'Fraunces', serif; font-size:1.05rem; font-weight:600; color:var(--navy); margin-top:3px; transition:color 0.2s ease;}
+  .exp-node:hover .exp-company{color:#8A6414;}
+  .exp-cta{display:block; font-family:'IBM Plex Mono', monospace; font-size:0.62rem; color:var(--amber); opacity:0; transform:translateY(-3px); transition:opacity 0.2s ease, transform 0.2s ease; margin-top:6px;}
+  .exp-node:hover .exp-cta, .exp-node:focus-visible .exp-cta{opacity:1; transform:translateY(0);}
+  @media (max-width:640px){ .experience{padding-top:64px;} }
+
+  /* ---- Experience detail: full-page sliding sequence ---- */
+  .exp-detail{background:linear-gradient(180deg, #FAFBFC 0%, #F3F6F9 100%); position:relative; overflow:hidden;}
+  .exp-detail::before{
+    content:''; position:absolute; top:-180px; right:-160px; width:480px; height:480px; border-radius:50%;
+    background:radial-gradient(circle, var(--amber-soft) 0%, rgba(244,231,200,0) 70%); z-index:0;
+  }
+  .exp-detail .wrap{position:relative; z-index:1;}
+
+  /* Company / role quick-jump — a clean underline tab strip, table of contents for the pages */
+  .exp-jump{display:flex; gap:0; overflow-x:auto; margin-bottom:38px; border-bottom:1px solid var(--rule); scrollbar-width:none;}
+  .exp-jump::-webkit-scrollbar{display:none;}
+  .exp-jump-btn{
+    flex:0 0 auto; background:none; border:none; cursor:pointer; padding:0 0 14px; margin-right:30px;
+    display:flex; align-items:baseline; gap:8px; position:relative; white-space:nowrap; font-family:'IBM Plex Sans', sans-serif;
+  }
+  .exp-jump-btn:last-child{margin-right:0;}
+  .exp-jump-btn .num{font-family:'IBM Plex Mono', monospace; font-size:0.7rem; color:var(--slate); transition:color 0.2s ease;}
+  .exp-jump-btn .co{font-size:0.85rem; font-weight:600; color:var(--slate); transition:color 0.2s ease;}
+  .exp-jump-btn::after{content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:transparent; transition:background 0.2s ease;}
+  .exp-jump-btn:hover .co{color:var(--navy);}
+  .exp-jump-btn.active .num{color:var(--amber);}
+  .exp-jump-btn.active .co{color:var(--navy);}
+  .exp-jump-btn.active::after{background:var(--amber);}
+  @media (max-width:640px){ .exp-jump-btn{margin-right:22px;} }
+
+  /* Slider shell */
+  .exp-slider{position:relative;}
+  .exp-slider-frame{position:relative;}
+  .exp-slides-viewport{
+    overflow:hidden; border-radius:24px; background:#fff; border:1px solid var(--rule);
+    box-shadow:0 26px 54px -34px rgba(11,35,64,0.26);
+    transition:height 0.5s cubic-bezier(.65,0,.35,1);
+  }
+  .exp-slides-track{display:flex; transition:transform 0.6s cubic-bezier(.65,0,.35,1);}
+  .exp-slide{flex:0 0 100%; width:100%; display:flex; align-items:stretch;}
+  .exp-slide[aria-hidden="true"] :is(button,a){visibility:hidden;}
+
+  /* Left pane: the internship's own photo carousel */
+  .exp-slide-photo{flex:0 0 43%; position:relative; overflow:hidden; background:var(--navy-2);}
+  .exp-photo-track{display:flex; height:100%; transition:transform 0.5s ease;}
+  .exp-photo-slide{
+    flex:0 0 100%; width:100%; min-height:440px; height:auto; position:relative;
+    border:none; margin:0; padding:0; cursor:pointer; background:none; display:block; font:inherit; text-align:left;
+  }
+  .exp-photo-slide .img-slot{width:100%; height:100%; border-radius:0; padding:22px; line-height:1.45;}
+  .exp-photo-slide.has-file .img-slot{padding:0;}
+  .exp-photo-slide.has-file .img-slot img{width:100%; height:100%; object-fit:cover; display:block;}
+  .exp-photo-slide::before{
+    content:''; position:absolute; inset:0; z-index:1; opacity:0; transition:opacity 0.25s ease; pointer-events:none;
+    background:linear-gradient(200deg, rgba(11,35,64,0.02), rgba(11,35,64,0.32));
+  }
+  .exp-photo-slide:hover::before, .exp-photo-slide:focus-visible::before{opacity:1;}
+
+  /* A single soft gradient scrim carries the caption + dots — replaces the old badge/counter clutter */
+  .exp-photo-scrim{
+    position:absolute; left:0; right:0; bottom:0; z-index:3; padding:38px 18px 16px;
+    background:linear-gradient(180deg, rgba(11,35,64,0) 0%, rgba(9,26,48,0.6) 100%);
+    display:flex; flex-direction:column; align-items:center; gap:11px; pointer-events:none;
+  }
+  .exp-photo-caption{
+    font-family:'IBM Plex Mono', monospace; font-size:0.7rem; letter-spacing:0.05em; color:rgba(255,255,255,0.92);
+    text-align:center; text-transform:uppercase;
+  }
+  .exp-photo-arrow{
+    position:absolute; top:50%; transform:translateY(-50%); width:34px; height:34px; border-radius:50%; border:none;
+    background:rgba(11,35,64,0.42); color:#fff; font-size:1rem; cursor:pointer; z-index:4; opacity:0;
+    display:flex; align-items:center; justify-content:center; transition:opacity 0.25s ease, background 0.2s ease, transform 0.15s ease;
+  }
+  .exp-slide-photo:hover .exp-photo-arrow, .exp-slide-photo:focus-within .exp-photo-arrow{opacity:1;}
+  .exp-photo-arrow:hover{background:rgba(11,35,64,0.72);}
+  .exp-photo-arrow:active{transform:translateY(-50%) scale(0.92);}
+  .exp-photo-arrow.prev{left:12px;}
+  .exp-photo-arrow.next{right:12px;}
+  @media (hover:none){ .exp-photo-arrow{opacity:1;} }
+  .exp-photo-dots{position:static; z-index:auto; display:flex; justify-content:center; gap:7px; pointer-events:auto;}
+  .exp-photo-dot{width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.42); border:none; padding:0; cursor:pointer; transition:background 0.2s ease, transform 0.2s ease;}
+  .exp-photo-dot.active{background:#fff; transform:scale(1.35);}
+
+  @media (max-width:640px){
+    .exp-slide{flex-direction:column;}
+    .exp-slide-photo{flex:0 0 auto; width:100%; height:230px;}
+    .exp-photo-slide{min-height:230px;}
+  }
+
+  /* Right pane: the internship's own "page" of content */
+  .exp-slide-content{flex:1 1 auto; min-width:0; padding:40px 44px 44px;}
+  @media (max-width:640px){ .exp-slide-content{padding:28px 22px 30px;} }
+
+  .exp-detail-head{margin-bottom:16px;}
+  .exp-detail-head h3{font-size:1.55rem; font-weight:600; color:var(--navy); margin-top:9px;}
+  .exp-detail-company{font-family:'IBM Plex Mono', monospace; font-size:0.8rem; color:var(--slate); margin-top:5px; letter-spacing:0.02em;}
+  .exp-detail-tags{display:flex; gap:8px; flex-wrap:wrap;}
+  .exp-detail-date{
+    display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:0.66rem; letter-spacing:0.08em;
+    text-transform:uppercase; color:#8A6414; background:var(--amber-soft); border-radius:999px;
+    padding:4px 12px; font-weight:600;
+  }
+  .exp-slide-content p{color:var(--slate); font-size:0.96rem; margin:0 0 18px; max-width:50ch;}
+  .exp-bullets{margin:0 0 4px; padding:0; list-style:none; display:grid; gap:10px;}
+  .exp-bullets li{font-size:0.92rem; color:var(--ink); padding-left:22px; position:relative;}
+  .exp-bullets li::before{content:'→'; position:absolute; left:0; top:0; color:var(--amber); font-weight:600;}
+
+  /* ---- tabs (skills / work / certificate / reference) ---- */
+  .exp-tabs{display:flex; gap:22px; margin-top:26px; border-bottom:1px solid var(--rule); flex-wrap:wrap;}
+  .exp-tab{
+    background:none; border:none; font-family:'IBM Plex Sans', sans-serif; font-size:0.82rem; font-weight:600;
+    color:var(--slate); padding:0 0 12px; cursor:pointer; position:relative; transition:color 0.2s ease;
+  }
+  .exp-tab .count{
+    display:inline-block; margin-left:6px; font-family:'IBM Plex Mono', monospace; font-size:0.66rem;
+    color:var(--slate); background:var(--sky); border-radius:999px; padding:1px 7px; font-weight:500;
+  }
+  .exp-tab:hover{color:var(--navy);}
+  .exp-tab.active{color:var(--navy);}
+  .exp-tab.active .count{background:var(--amber-soft); color:#8A6414;}
+  .exp-tab.active::after{content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--amber);}
+
+  .exp-panel{padding-top:22px; animation:fadeUp 0.35s ease both;}
+  .exp-panel[hidden]{display:none;}
+
+  .skill-tags{display:flex; flex-wrap:wrap; gap:9px;}
+  .skill-tag{
+    background:var(--sky); border:1px solid var(--sky-2); color:var(--navy);
+    font-size:0.78rem; font-weight:500; padding:7px 15px; border-radius:999px;
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  .file-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:16px;}
+  .file-card{
+    border:1.5px dashed var(--rule); border-radius:16px; overflow:hidden; background:var(--sky);
+    cursor:pointer; transition:transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    text-align:left; display:block; width:100%; padding:0; font-family:inherit;
+  }
+  .file-card:hover, .file-card:focus-visible{transform:translateY(-3px); box-shadow:0 16px 30px -12px rgba(11,35,64,0.2); border-color:var(--amber); border-style:solid;}
+  .file-card .img-slot{aspect-ratio:4/3; border-radius:0; font-size:0.66rem; padding:10px;}
+  .file-card.has-file{border-style:solid; border-color:var(--sky-2); background:#fff;}
+  .file-card.has-file .img-slot{padding:0;}
+  .file-card.has-file .img-slot img{width:100%; height:100%; object-fit:cover; display:block;}
+  .file-label{padding:10px 12px; font-size:0.78rem; color:var(--slate); font-weight:500; border-top:1px solid var(--rule); background:#fff;}
+  .file-plus{font-size:1.4rem; color:var(--slate); line-height:1;}
+
+  .single-file-wrap{max-width:340px;}
+  .single-file-wrap .img-slot{aspect-ratio:1.5/1;}
+  .file-download-row{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;}
+  .file-download{
+    display:inline-flex; align-items:center; gap:7px; font-family:'IBM Plex Mono', monospace; font-size:0.74rem;
+    color:var(--navy); text-decoration:none; border:1px solid var(--rule); border-radius:999px; padding:8px 16px;
+    transition:border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  }
+  .file-download:hover, .file-download:focus-visible{border-color:var(--amber); background:var(--amber-soft); color:#8A6414;}
+
+  /* Prev/next this-internship arrows float on the slider's edges; dots + counter sit quietly underneath */
+  .exp-big-arrow{
+    position:absolute; top:50%; transform:translateY(-50%); width:46px; height:46px; border-radius:50%;
+    background:#fff; border:1px solid var(--rule); color:var(--navy); font-size:1.15rem; cursor:pointer; z-index:5;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 16px 30px -18px rgba(11,35,64,0.4); transition:transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .exp-big-arrow:hover{transform:translateY(-50%) scale(1.06); border-color:var(--amber); box-shadow:0 20px 34px -16px rgba(11,35,64,0.45);}
+  .exp-big-arrow:active{transform:translateY(-50%) scale(0.95);}
+  .exp-big-arrow.prev{left:-23px;}
+  .exp-big-arrow.next{right:-23px;}
+  @media (max-width:960px){
+    .exp-big-arrow.prev{left:10px;}
+    .exp-big-arrow.next{right:10px;}
+    .exp-big-arrow{width:40px; height:40px; box-shadow:0 12px 24px -14px rgba(11,35,64,0.5);}
+  }
+
+  .exp-slide-nav{display:flex; align-items:center; justify-content:center; gap:14px; margin-top:24px;}
+  .exp-slide-dots{display:flex; gap:8px;}
+  .exp-slide-dot{width:8px; height:8px; border-radius:50%; background:var(--sky-2); border:none; padding:0; cursor:pointer; transition:background 0.2s ease, transform 0.2s ease;}
+  .exp-slide-dot.active{background:var(--amber); transform:scale(1.3);}
+  .exp-slide-counter{font-family:'IBM Plex Mono', monospace; font-size:0.75rem; color:var(--slate); letter-spacing:0.04em; min-width:48px; text-align:left;}
+  .exp-slide-counter b{color:var(--navy);}
+
+  /* ---- Lightbox ---- */
+  .lightbox-overlay{
+    position:fixed; inset:0; background:rgba(11,35,64,0.88); z-index:200;
+    display:flex; align-items:center; justify-content:center; padding:32px;
+    opacity:0; pointer-events:none; transition:opacity 0.25s ease;
+  }
+  .lightbox-overlay.open{opacity:1; pointer-events:auto;}
+  .lightbox-inner{max-width:760px; width:100%; max-height:86vh; background:#fff; border-radius:20px; overflow:hidden; position:relative; display:flex; flex-direction:column;}
+  .lightbox-media{flex:1 1 auto; overflow:auto; display:flex; align-items:center; justify-content:center; background:var(--sky);}
+  .lightbox-media img{width:100%; display:block;}
+  .lightbox-close{
+    position:absolute; top:14px; right:14px; width:36px; height:36px; border-radius:50%;
+    background:rgba(255,255,255,0.94); border:none; font-size:1.05rem; cursor:pointer; color:var(--navy); z-index:2;
+    transition:transform 0.15s ease;
+  }
+  .lightbox-close:hover{transform:scale(1.08);}
+  .lightbox-caption{padding:16px 22px; font-size:0.85rem; color:var(--slate); border-top:1px solid var(--rule); flex:none;}
+  .lightbox-caption b{color:var(--navy);}
+
+  /* ---- Track Record ---- */
+  .record-panel{
+    background:linear-gradient(155deg, var(--sky) 0%, var(--sky-2) 100%);
+    border-radius:32px; padding:56px 60px; position:relative; overflow:hidden;
+  }
+  @media (max-width:700px){ .record-panel{padding:36px 26px;} }
+  .record-list{display:grid; grid-template-columns:1fr 1fr; gap:0 40px; margin-top:8px;}
+  @media (max-width:800px){ .record-list{grid-template-columns:1fr;} }
+  .record-row{
+    display:flex; align-items:flex-start; gap:16px; padding:18px 0 18px 16px;
+    border-bottom:1px solid var(--rule); border-left:3px solid transparent;
+    transition:border-color 0.2s ease, background 0.2s ease;
+  }
+  .record-row:has(.champion){border-left-color:var(--amber);}
+  .record-row:has(.finalist){border-left-color:var(--navy-3);}
+  .record-row:has(.semi){border-left-color:var(--teal);}
+  .record-row:hover{background:rgba(255,255,255,0.5);}
+  .record-tag{
+    flex:none; font-family:'IBM Plex Mono', monospace; font-size:0.66rem; letter-spacing:0.04em; text-transform:uppercase;
+    font-weight:600; padding:6px 11px; border-radius:999px; margin-top:2px; white-space:nowrap;
+  }
+  .record-tag.champion{background:var(--amber-soft); color:#8A6414;}
+  .record-tag.finalist{background:#E4ECF4; color:var(--navy-3);}
+  .record-tag.semi{background:#E1EAE6; color:var(--teal);}
+  .record-tag.honor{background:#EFEFEF; color:var(--slate);}
+  .record-copy h3{font-size:0.98rem; font-weight:600; color:var(--navy); margin-bottom:3px;}
+  .record-copy p{font-size:0.82rem; color:var(--slate); margin:0;}
+
+  :focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <div class="brand-mark">[YOUR NAME] <span class="dot">•</span> HONG KONG</div>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#experience-detail">Experience</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#skills">Expertise</a>
+      <a href="#record">Track Record</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Get in Touch</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badge"><span class="live-dot"></span> Open to 2026/27 IB &amp; Sustainable Finance internships</div>
+      <div class="hero-hey">Hey, I'm [Name] 👋</div>
+      <h1>I'm building toward <span class="accent">investment banking</span> in sustainable finance and fintech</h1>
+      <p class="lede">Final-year BBA candidate at HKUST and current EY Academy Cadet, targeting Green &amp; Sustainable Finance and Fintech coverage across the Greater Bay Area and London.</p>
+      <div class="hero-actions">
+        <a class="hero-cta" href="#contact">Get in Touch →</a>
+        <a class="hero-secondary" href="#portfolio">View my work</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg class="float-shape fs1" viewBox="0 0 24 24" fill="none"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" fill="currentColor"/></svg>
+      <svg class="float-shape fs2" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="currentColor"/></svg>
+      <svg class="float-shape fs3" viewBox="0 0 24 24" fill="none"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" fill="currentColor"/></svg>
+      <div class="hero-photo-box">
+        <div class="img-slot">IMG 01<br>Portrait, 4:4.7<br>light background, warm smile</div>
+        <div class="stat-chip">
+          <svg class="spark" width="46" height="30" viewBox="0 0 46 30">
+            <defs>
+              <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C89A46" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#C89A46" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path class="fill" d="M0,24 L7,20 L15,22 L23,12 L31,15 L39,5 L46,7 L46,30 L0,30 Z"/>
+            <path class="line" d="M0,24 L7,20 L15,22 L23,12 L31,15 L39,5 L46,7"/>
+            <circle cx="46" cy="7" r="3"/>
+          </svg>
+          <div>
+            <div class="num">7x</div>
+            <div class="lab">Case comp finals &amp; wins</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span><b>EN</b> Native <span class="up">▲</span></span>
+    <span><b>CANTO</b> Native <span class="up">▲</span></span>
+    <span><b>MANDARIN</b> Conversational</span>
+    <span><b>EXCEL / MODELING</b> Proficient <span class="up">▲</span></span>
+    <span><b>CFA</b> Sustainable Investing Certificate — Candidate</span>
+    <span><b>EY ACADEMY</b> Cadet <span class="up">▲</span></span>
+    <span><b>EN</b> Native <span class="up">▲</span></span>
+    <span><b>CANTO</b> Native <span class="up">▲</span></span>
+    <span><b>MANDARIN</b> Conversational</span>
+    <span><b>EXCEL / MODELING</b> Proficient <span class="up">▲</span></span>
+    <span><b>CFA</b> Sustainable Investing Certificate — Candidate</span>
+    <span><b>EY ACADEMY</b> Cadet <span class="up">▲</span></span>
+  </div>
+</div>
+
+<section id="experience" class="experience" aria-label="Internship timeline">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Experience</div>
+      <h2>Five internships, one direction</h2>
+    </div>
+    <div class="exp-scroll">
+      <div class="exp-row reveal">
+        <a href="#exp-maxims" class="exp-node" style="left:4%;">
+          <span class="exp-dot"></span>
+          <span class="exp-label above left">
+            <span class="exp-date">Jul 2024</span>
+            <span class="exp-role">Finance Intern</span>
+            <span class="exp-company">Maxim's Caterers</span>
+            <span class="exp-cta">View role →</span>
+          </span>
+        </a>
+        <a href="#exp-hkland" class="exp-node" style="left:26%;">
+          <span class="exp-dot"></span>
+          <span class="exp-label below center">
+            <span class="exp-date">Jul 2024</span>
+            <span class="exp-role">CSR Intern</span>
+            <span class="exp-company">Hongkong Land</span>
+            <span class="exp-cta">View role →</span>
+          </span>
+        </a>
+        <a href="#exp-dfi" class="exp-node" style="left:50%;">
+          <span class="exp-dot"></span>
+          <span class="exp-label above center">
+            <span class="exp-date">Aug 2024</span>
+            <span class="exp-role">Digital Marketing Intern</span>
+            <span class="exp-company">DFI Retail Group</span>
+            <span class="exp-cta">View role →</span>
+          </span>
+        </a>
+        <a href="#exp-knightfrank" class="exp-node" style="left:74%;">
+          <span class="exp-dot"></span>
+          <span class="exp-label below center">
+            <span class="exp-date">Jun–Jul 2025</span>
+            <span class="exp-role">Finance Intern</span>
+            <span class="exp-company">Knight Frank</span>
+            <span class="exp-cta">View role →</span>
+          </span>
+        </a>
+        <a href="#exp-ckh" class="exp-node" style="left:96%;">
+          <span class="exp-dot"></span>
+          <span class="exp-label above right">
+            <span class="exp-date">Aug 2025</span>
+            <span class="exp-role">Corp Secretarial Intern</span>
+            <span class="exp-company">CK Hutchison</span>
+            <span class="exp-cta">View role →</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">My Expertise</div>
+      <h2>What I bring to the table</h2>
+    </div>
+    <div class="expertise-grid reveal">
+      <div class="expertise-card">
+        <div class="expertise-icon">$</div>
+        <h3>Financial Modeling &amp; Valuation</h3>
+        <p>DCF and comparables work sharpened through case competitions, plus crypto-asset valuation frameworks from coursework.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon">◇</div>
+        <h3>Blockchain, Crypto &amp; Fintech</h3>
+        <p>Lightning Network and HTLC routing mechanics, plus smart-contract risk analysis via Balancer V2, Abracadabra, and NGP Token case studies.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon">♻</div>
+        <h3>ESG &amp; Sustainable Finance</h3>
+        <p>Focused on Green &amp; Sustainable Finance coverage; candidate for the CFA Sustainable Investing Certificate.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon">文</div>
+        <h3>Languages &amp; Tools</h3>
+        <p>English and Cantonese native, conversational Mandarin. Excel/modeling, PowerPoint, and Bloomberg Terminal basics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="background:#FAFBFC;">
+  <div class="wrap about-grid reveal">
+    <div class="about-visual">
+      <div class="dots"></div>
+      <div class="img-slot">IMG 02<br>About photo<br>4:4.8, editorial crop</div>
+    </div>
+    <div class="about-copy">
+      <div class="eyebrow" style="margin-bottom:10px;">About</div>
+      <h2 style="margin-bottom:18px;">A short version of the story</h2>
+      <p>I'm a final-year BBA candidate at HKUST and an EY Academy Cadet, drawn to the intersection of deal-making and the sectors that are actually changing right now — sustainable finance and fintech. That interest started in the classroom, working through Lightning Network mechanics and smart-contract risk case studies, and has carried into competition work: building a micro-insurance product for underinsured Greater Bay Area residents that took the top prize at HSBC Life's innovation competition.</p>
+      <p>Outside coursework, I've led from the front — as Co-President of a student society connecting peers with industry professionals, and as Director of Events and Partnership for a program supporting women entering business. Off the desk, I'm usually out running or hiking Hong Kong's trails. Next stop: an IB internship in Green &amp; Sustainable Finance or Fintech across Hong Kong, the GBA, and London — with a Master's in Management at London Business School on the horizon.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="num">7x</div><div class="label">Competition wins &amp; finals</div></div>
+        <div class="stat"><div class="num">HKUST</div><div class="label">Final-year BBA candidate</div></div>
+        <div class="stat"><div class="num">HK → LDN</div><div class="label">Target markets</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="wrap">
+    <div class="portfolio-head reveal">
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px;">Portfolio</div>
+        <h2>Selected work</h2>
+      </div>
+      <a class="nav-cta" href="#">View all →</a>
+    </div>
+    <div class="portfolio-grid reveal">
+      <div class="portfolio-card">
+        <div class="thumb"><div class="cat-pill">Case Competition · Champion</div><div class="img-slot">IMG 03<br>Project cover</div></div>
+        <div class="portfolio-body">
+          <h3>Micro-Protection Fluid</h3>
+          <p>A dynamic micro-insurance product for HSBC Life, reallocating coverage across life, health, travel, and cyber risk for underinsured GBA residents. Champion, HSBC Life Insurance Innovation Competition.</p>
+          <a class="portfolio-link" href="#">View details →</a>
+        </div>
+      </div>
+      <div class="portfolio-card">
+        <div class="thumb"><div class="cat-pill">Research Report</div><div class="img-slot">IMG 04<br>Project cover</div></div>
+        <div class="portfolio-body">
+          <h3>Smart Contract Vulnerability Analysis</h3>
+          <p>Group report and presentation on DeFi exploit vectors, using Balancer V2, Abracadabra, and NGP Token as case studies in access control, business logic, and oracle manipulation risk.</p>
+          <a class="portfolio-link" href="#">View details →</a>
+        </div>
+      </div>
+      <div class="portfolio-card">
+        <div class="thumb"><div class="cat-pill">Business Report</div><div class="img-slot">IMG 05<br>Project cover</div></div>
+        <div class="portfolio-body">
+          <h3>Vintage Spin Records: Disruption Case Study</h3>
+          <p>Applied Christensen's disruptive innovation theory and a Business Model Canvas to an AI-generated recording artist, assessing the strategic threat to incumbent labels.</p>
+          <a class="portfolio-link" href="#">View details →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="record">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Track Record</div>
+      <h2>Competitions &amp; recognition</h2>
+    </div>
+    <div class="record-panel reveal">
+      <div class="record-list">
+        <div class="record-row">
+          <span class="record-tag champion">Champion</span>
+          <div class="record-copy"><h3>HSBC Life Insurance Innovation Competition</h3><p>2026 — grants a final-round interview with HSBC</p></div>
+        </div>
+        <div class="record-row">
+          <span class="record-tag champion">Champion</span>
+          <div class="record-copy"><h3>HKUST Entrepreneurship Bootcamp</h3><p>2025</p></div>
+        </div>
+        <div class="record-row">
+          <span class="record-tag finalist">Finalist</span>
+          <div class="record-copy"><h3>AlphaSights Asia Case Competition</h3><p>2026</p></div>
+        </div>
+        <div class="record-row">
+          <span class="record-tag finalist">Finalist</span>
+          <div class="record-copy"><h3>HKCGI Corporate Governance Paper Competition &amp; Presentation Awards</h3><p>2026</p></div>
+        </div>
+        <div class="record-row">
+          <span class="record-tag semi">Semi-Finalist</span>
+          <div class="record-copy"><h3>HKSTP Venture Capital on Campus (VCOC) Investment Challenge</h3><p>2025</p></div>
+        </div>
+        <div class="record-row">
+          <span class="record-tag honor">Honorable Mention</span>
+          <div class="record-copy"><h3>HKUST Outstanding Student Organization Award</h3><p>2026 — out of 160 registered student groups</p></div>
+        </div>
+        <div class="record-row">
+          <span class="record-tag honor">Award</span>
+          <div class="record-copy"><h3>Dean Service Award</h3><p>2026</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience-detail" class="exp-detail">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">The Detail</div>
+      <h2>What each role actually covered</h2>
+    </div>
+
+    <!-- ============================================================
+    HOW TO FILL THIS IN — read me first
+    This is now a sliding sequence of full "pages" — one per internship —
+    instead of stacked cards. Use the Prev/Next arrows, the dots, or the
+    company pills above the slider to move between internships; only one
+    is visible (and interactive) at a time.
+
+    Each internship is one <article class="exp-slide" data-caption="...">.
+    Inside it:
+      0) LEFT: .exp-slide-photo holds a small photo CAROUSEL of its own —
+         one or more <button class="exp-photo-slide"> blocks that slide
+         left/right with their own arrows + dots. Start with 1 slide and
+         copy/paste the <button class="exp-photo-slide"> block to add
+         more photos for that internship (there's no fixed limit).
+         To drop in a real photo: inside a slide's .img-slot div, replace
+         the placeholder text with <img src="your-photo.jpg" alt="...">,
+         then add class="has-file" to that <button class="exp-photo-slide">.
+      1) RIGHT: swap the bracketed [Add ...] text with your real copy.
+      2) Skills tab: replace <span class="skill-tag"> text with real skills.
+      3) Work Samples / Certificate / Reference Letter tabs: each thumbnail
+         is a <button class="file-card">. To attach a REAL file:
+           a) Image (JPG/PNG of a cert, screenshot, slide, etc.) — inside
+              that button's .img-slot div, replace the placeholder text
+              with <img src="your-image.jpg" alt="..."> and add
+              class="has-file" to the button.
+           b) PDF (long report, PDF certificate, PDF reference letter) —
+              keep the thumbnail as a label and set the button's
+              data-pdf="path/to/file.pdf" attribute — clicking opens that
+              PDF in a new tab instead of the lightbox.
+      Everything already works with placeholders — preview the sliding,
+      the tabs, and the lightbox now, then drop real files in later.
+      To add a whole new internship "page", copy one entire
+      <article class="exp-slide">...</article> block, paste it before
+      the closing #expTrack div.
+    ============================================================= -->
+
+    <div class="exp-jump reveal" id="expJump"></div>
+
+    <div class="exp-slider">
+      <div class="exp-slider-frame">
+        <div class="exp-slides-viewport" id="expViewport">
+          <div class="exp-slides-track" id="expTrack">
+
+          <article id="exp-maxims" class="exp-slide" data-caption="On the job — Maxim's Caterers" data-company="Maxim's Caterers" data-role="Finance Intern">
+            <div class="exp-slide-photo">
+              <div class="exp-photo-track">
+                <button class="exp-photo-slide" data-lightbox>
+                  <div class="img-slot">Drop photo 1 here<br>(replace with &lt;img src="..."&gt; and add class="has-file")</div>
+                </button>
+                <button class="exp-photo-slide" data-lightbox>
+                  <div class="img-slot">Drop photo 2 here<br>(copy/paste this block to add more)</div>
+                </button>
+                <button class="exp-photo-slide" data-lightbox>
+                  <div class="img-slot">Drop photo 3 here</div>
+                </button>
+              </div>
+              <button class="exp-photo-arrow prev" aria-label="Previous photo">‹</button>
+              <button class="exp-photo-arrow next" aria-label="Next photo">›</button>
+              <div class="exp-photo-scrim">
+                <div class="exp-photo-caption"></div>
+                <div class="exp-photo-dots"></div>
+              </div>
+            </div>
+            <div class="exp-slide-content">
+              <div class="exp-detail-head">
+                <div>
+                  <div class="exp-detail-tags">
+                    <span class="exp-detail-date">Jul 2024</span>
+                  </div>
+                  <h3>Finance Intern</h3>
+                  <div class="exp-detail-company">Maxim's Caterers</div>
+                </div>
+              </div>
+              <p>[Add 2–3 sentences on scope: what the finance team covered, and the format of the internship.]</p>
+              <ul class="exp-bullets">
+                <li>[Add a concrete task or project you owned]</li>
+                <li>[Add a metric or outcome, even approximate]</li>
+                <li>[Add a skill or tool you built up]</li>
+              </ul>
+
+              <div class="exp-tabs" role="tablist">
+                <button class="exp-tab active" data-tab="skills" role="tab" aria-selected="true">Skills Gained</button>
+                <button class="exp-tab" data-tab="work" role="tab" aria-selected="false">Work Samples <span class="count">0</span></button>
+                <button class="exp-tab" data-tab="cert" role="tab" aria-selected="false">Certificate</button>
+                <button class="exp-tab" data-tab="ref" role="tab" aria-selected="false">Reference Letter</button>
+              </div>
+
+              <div class="exp-panel" data-panel="skills">
+                <div class="skill-tags">
+                  <span class="skill-tag">[Skill 1, e.g. Excel Modeling]</span>
+                  <span class="skill-tag">[Skill 2, e.g. Cost Reporting]</span>
+                  <span class="skill-tag">[Skill 3]</span>
+                  <span class="skill-tag">[Skill 4]</span>
+                </div>
+              </div>
+
+              <div class="exp-panel" data-panel="work" hidden>
+                <div class="file-grid">
+                  <button class="file-card" data-lightbox data-caption="Work sample — Maxim's Caterers">
+                    <div class="img-slot"><span class="file-plus">+</span></div>
+                    <div class="file-label">Add a work sample</div>
+                  </button>
+                </div>
+              </div>
+
+              <div class="exp-panel" data-panel="cert" hidden>
+                <div class="single-file-wrap">
+                  <button class="file-card" data-lightbox data-caption="Certificate of Completion — Maxim's Caterers">
+                    <div class="img-slot"><span class="file-plus">+</span></div>
+                    <div class="file-label">Add certificate image</div>
+                  </button>
+                  <div class="file-download-row">
+                    <a class="file-download" href="#" data-pdf-placeholder>↓ Attach certificate PDF</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exp-panel" data-panel="ref" hidden>
+                <div class="single-file-wrap">
+                  <button class="file-card" data-lightbox data-caption="Reference Letter — Maxim's Caterers">
+                    <div class="img-slot"><span class="file-plus">+</span></div>
+                    <div class="file-label">Add reference letter</div>
+                  </button>
+                  <div class="file-download-row">
+                    <a class="file-download" href="#" data-pdf-placeholder>↓ Attach letter PDF</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article id="exp-hkland" class="exp-slide" data-caption="On the job — Hongkong Land" data-company="Hongkong Land" data-role="CSR Intern">
+            <div class="exp-slide-photo">
+              <div class="exp-photo-track">
+                <button class="exp-photo-slide" data-lightbox>
+                  <div class="img-slot">Drop photo 1 here<br>(replace with &lt;img src="..."&gt; and add class="has-file")</div>
+                </button>
+                <button class="exp-photo-slide" data-lightbox>
+                  <div class="img-slot">Drop photo 2 here<br>(copy/paste this block to add more)</div>
+                </button>
+              </div>
+              <button class="exp-photo-arrow prev" aria-label="Previous photo">‹</button>
+              <button class="exp-photo-arrow next" aria-label="Next photo">›</button>
+              <div class="exp-photo-scrim">
+                <div class="exp-photo-caption"></div>
+                <div class="exp-photo-dots"></div>
+              </div>
+            </div>
+            <div class="exp-slide-content">
+              <div class="exp-detail-head">
+                <div>
+                  <div class="exp-detail-tags">
+                    <span class="exp-detail-date">Jul 2024</span>
+                  </div>
+                  <h3>CSR Intern</h3>
+                  <div class="exp-detail-company">Hongkong Land</div>
+                </div>
+              </div>
+              <p>[Add 2–3 sentences on scope: the CSR initiatives you supported and who you worked with.]</p>
+              <ul class="exp-bullets">
+                <li>[Add a concrete task or project you owned]</li>
+                <li>[Add a metric or outcome, even approximate]</li>
+                <li>[Add a skill or tool you built up]</li>
+              </ul>
+
+              <div class="exp-tabs" role="tablist">
+                <button class="exp-tab active" data-tab="skills" role="tab" aria-selected="true">Skills Gained</button>
+                <button class="exp-tab" data-tab="work" role="tab" aria-selected="false">Work Samples <span class="count">0</span></button>
+                <button class="exp-tab" data-tab="cert" role="tab" aria-selected="false">Certificate</button>
+                <button class="exp-tab" data-tab="ref" role="tab" aria-selected="false">Reference Letter</button>
+              </div>
+
+              <div class="exp-panel" data-panel="skills">
+                <div class="skill-tags">
+                  <span class="skill-tag">[Skill 1]</span>
+                  <span class="skill-tag">[Skill 2]</span>
+                  <span class="skill-tag">[Skill 3]</span>
+                </div>
+              </div>
+
+              <div class="exp-panel" data-panel="work" hidden>
+                <div class="file-grid">
+                  <button class="file-card" data-lightbox data-caption="Work sample — Hongkong Land">
+                    <div class="img-slot"><span class="file-plus">+</span></div>
+                    <div class="file-label">Add a work sample</div>
+                  </button>
+                </div>
+              </div>
+
+              <div class="exp-panel" data-panel="cert" hidden>
+                <div class="single-file-wrap">
+                  <button class="file-card" data-lightbox data-caption="Certificate of Completion — Hongkong Land">
+                    <div class="img-slot"><span class="file-plus">+</span></div>
+                    <div class="file-label">Add certificate image</div>
+                  </button>
+                  <div class="file-download-row">
+                    <a class="file-download" href="#" data-pdf-placeholder>↓ Attach certificate PDF</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exp-panel" data-panel="ref" hidden>
+                <div class="single-file-wrap">
+                  <button class="file-card" data-lightbox data-caption="Reference Letter — Hongkong Land">
+                    <div class="img-slot"><span class="file-plus">+</span></div>
+                    <div class="file-label">Add reference letter</div>
+                  </button>
+                  <div class="file-download-row">
+                    <a class="file-download" href="#" data-pdf-placeholder>↓ Attach letter PDF</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article id="exp-dfi" class="exp-slide" data-caption="On the job — DFI Retail Group" data-company="DFI Retail Group" data-role="Digital Marketing Intern">
+            <div class="exp-slide-photo">
+              <div class="exp-photo-track">
+                <button class="exp-photo-slide" data-lightbox>
+                  <div class="img-slot">Drop photo 1 here<br>(replace with &lt;img src="..."&gt; and add class="has-file")</div>
+                </button>
+                <button class="exp-photo-slide" data-lightbox>
+                  <div class="img-slot">Drop photo 2 here<br>(copy/paste this block to add more)</div>
+                </button>
+              </div>
+              <button class="exp-photo-arrow prev" aria-label="Previous photo">‹</button>
+              <button class="exp-photo-arrow next" aria-label="Next photo">›</button>
+              <div class="exp-photo-scrim">
+                <div class="exp-photo-caption"></div>
+                <div class="exp-photo-dots"></div>
+              </div>
+            </div>
+            <div class="exp-slide-content">
+              <div class="exp-detail-head">
+                <div>
+                  <div class="exp-detail-tags">
+                    <span class="exp-detail-date">Aug 2024</span>
+                  </div>
+                  <h3>Digital Marketing Intern</h3>
+                  <div class="exp-detail-company">DFI Retail Group</div>
+                </div>
+              </div>
+              <p>[Add 2–3 sentences on scope: the brand(s) or channels you worked on.]</p>
+              <ul class="exp-bullets">
+                <li>[Add a concrete task or project you owned]</li>
+                <li>[Add a metric or outcome, even approximate]</li>
+                <li>[Add a skill or tool you built up]</li>
+              </ul>
+
+              <div class="exp-tabs" role="tablist">
+                <button class="exp-tab active" data-tab="skills" role="tab" aria-selected="true">Skills Gained</button>
+                <button class="exp-tab" data-tab="work" role="tab" aria-selected="false">Work Samples <span class="count">0</span></button>
+                <button class="exp-tab" data-tab="cert" role="tab" aria-selected="false">Certificate</button>
+                <button class="exp-tab" data-tab="ref" role="tab" aria-selected="false">Reference Letter</button>
+              </div>
+
+              <div class="exp-panel" data-panel="skills">
+                <div class="skill-tags">
+                  <span class="skill-tag">[Skill 1]</span>
+                  <span class="skill-tag">[Skill 2]</span>
+                  <span class="skill-tag">[Skill 3]</span>
+                </div>
+              </div>
+
+              <div class="exp-panel" data-panel="work" hidden>
+                <div class="file-grid">
+                  <button class="file-card" data-lightbox data-caption="Work sample — DFI Retail Group">
+                    <div class="img-slot"><span class="file-plus">+</span></div>
+                    <div class="file-label">Add a work sample</div>
+                  </button>
+                </div>
+              </div>
+
+              <div class="exp-panel" data-panel="cert" hidden>
+                <div class="single-file-wrap">
+                  <button class="file-card" data-lightbox data-caption="Certificate of Completion — DFI Retail Group">
+                    <div class="img-slot"><span class="file-plus">+</span></div>
+                    <div class="file-label">Add certificate image</div>
+                  </button>
+                  <div class="file-download-row">
+                    <a class="file-download" href="#" data-pdf-placeholder>↓ Attach certificate PDF</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exp-panel" data-panel="ref" hidden>
+                <div class="single-file-wrap">
+                  <button class="file-card" data-lightbox data-caption="Reference Letter — DFI Retail Group">
+                    <div class="img-slot"><span class="file-plus">+</span></div>
+                    <div class="file-label">Add reference letter</div>
+                  </button>
+                  <div class="file-download-row">
+                    <a class="file-download" href="#" data-pdf-placeholder>↓ Attach letter PDF</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article id="exp-knightfrank" class="exp-slide" data-caption="On the job — Knight Frank" data-company="Knight Frank" data-role="Finance Intern">
+            <div class="exp-slide-photo">
+              <div class="exp-photo-track">
+                <button class="exp-photo-slide" data-lightbox>
+                  <div class="img-slot">Drop photo 1 here<br>(replace with &lt;img src="..."&gt; and add class="has-file")</div>
+                </button>
+                <button class="exp-photo-slide" data-lightbox>
+                  <div class="img-slot">Drop photo 2 here<br>(copy/paste this block to add more)</div>
+                </button>
+              </div>
+              <button class="exp-photo-arrow prev" aria-label="Previous photo">‹</button>
+              <button class="exp-photo-arrow next" aria-label="Next photo">›</button>
+              <div class="exp-photo-scrim">
+                <div class="exp-photo-caption"></div>
+                <div class="exp-photo-dots"></div>
+              </div>
+            </div>
+            <div class="exp-slide-content">
+              <div class="exp-detail-head">
+                <div>
+                  <div class="exp-detail-tags">
+                    <span class="exp-detail-date">Jun–Jul 2025</span>
+                  </div>
+                  <h3>Finance Intern</h3>
+                  <div class="exp-detail-company">Knight Frank</div>
+                </div>
+              </div>
+              <p>[Add 2–3 sentences on scope: what the finance function covered at Knight Frank.]</p>
+              <ul class="exp-bullets">
+                <li>[Add a concrete task or project you owned]</li>
+                <li>[Add a metric or outcome, even approximate]</li>
+                <li>[Add a skill or tool you built up]</li>
+              </ul>
+
+              <div class="exp-tabs" role="tablist">
+                <button class="exp-tab active" data-tab="skills" role="tab" aria-selected="true">Skills Gained</button>
+                <button class="exp-tab" data-tab="work" role="tab" aria-selected="false">Work Samples <span class="count">0</span></button>
+                <button class="exp-tab" data-tab="cert" role="tab" aria-selected="false">Certificate</button>
+                <button class="exp-tab" data-tab="ref" role="tab" aria-selected="false">Reference Letter</button>
+              </div>
+
+              <div class="exp-panel" data-panel="skills">
+                <div class="skill-tags">
+                  <span class="skill-tag">[Skill 1]</span>
+                  <span class="skill-tag">[Skill 2]</span>
+                  <span class="skill-tag">[Skill 3]</span>
+                </div>
+              </div>
+
+              <div class="exp-panel" data-panel="work" hidden>
+                <div class="file-grid">
+                  <button class="file-card" data-lightbox data-caption="Work sample — Knight Frank">
+                    <div class="img-slot"><span class="file-plus">+</span></div>
+                    <div class="file-label">Add a work sample</div>
+                  </button>
+                </div>
+              </div>
+
+              <div class="exp-panel" data-panel="cert" hidden>
+                <div class="single-file-wrap">
+                  <button class="file-card" data-lightbox data-caption="Certificate of Completion — Knight Frank">
+                    <div class="img-slot"><span class="file-plus">+</span></div>
+                    <div class="file-label">Add certificate image</div>
+                  </button>
+                  <div class="file-download-row">
+                    <a class="file-download" href="#" data-pdf-placeholder>↓ Attach certificate PDF</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exp-panel" data-panel="ref" hidden>
+                <div class="single-file-wrap">
+                  <button class="file-card" data-lightbox data-caption="Reference Letter — Knight Frank">
+                    <div class="img-slot"><span class="file-plus">+</span></div>
+                    <div class="file-label">Add reference letter</div>
+                  </button>
+                  <div class="file-download-row">
+                    <a class="file-download" href="#" data-pdf-placeholder>↓ Attach letter PDF</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article id="exp-ckh" class="exp-slide" data-caption="On the job — CK Hutchison" data-company="CK Hutchison" data-role="Corp Secretarial Intern">
+            <div class="exp-slide-photo">
+              <div class="exp-photo-track">
+                <button class="exp-photo-slide" data-lightbox>
+                  <div class="img-slot">Drop photo 1 here<br>(replace with &lt;img src="..."&gt; and add class="has-file")</div>
+                </button>
+                <button class="exp-photo-slide" data-lightbox>
+                  <div class="img-slot">Drop photo 2 here<br>(copy/paste this block to add more)</div>
+                </button>
+              </div>
+              <button class="exp-photo-arrow prev" aria-label="Previous photo">‹</button>
+              <button class="exp-photo-arrow next" aria-label="Next photo">›</button>
+              <div class="exp-photo-scrim">
+                <div class="exp-photo-caption"></div>
+                <div class="exp-photo-dots"></div>
+              </div>
+            </div>
+            <div class="exp-slide-content">
+              <div class="exp-detail-head">
+                <div>
+                  <div class="exp-detail-tags">
+                    <span class="exp-detail-date">Aug 2025</span>
+                  </div>
+                  <h3>Corp Secretarial Intern</h3>
+                  <div class="exp-detail-company">CK Hutchison</div>
+                </div>
+              </div>
+              <p>[Add 2–3 sentences on scope: what the corporate secretarial function covered.]</p>
+              <ul class="exp-bullets">
+                <li>[Add a concrete task or project you owned]</li>
+                <li>[Add a metric or outcome, even approximate]</li>
+                <li>[Add a skill or tool you built up]</li>
+              </ul>
+
+              <div class="exp-tabs" role="tablist">
+                <button class="exp-tab active" data-tab="skills" role="tab" aria-selected="true">Skills Gained</button>
+                <button class="exp-tab" data-tab="work" role="tab" aria-selected="false">Work Samples <span class="count">0</span></button>
+                <button class="exp-tab" data-tab="cert" role="tab" aria-selected="false">Certificate</button>
+                <button class="exp-tab" data-tab="ref" role="tab" aria-selected="false">Reference Letter</button>
+              </div>
+
+              <div class="exp-panel" data-panel="skills">
+                <div class="skill-tags">
+                  <span class="skill-tag">[Skill 1]</span>
+                  <span class="skill-tag">[Skill 2]</span>
+                  <span class="skill-tag">[Skill 3]</span>
+                </div>
+              </div>
+
+              <div class="exp-panel" data-panel="work" hidden>
+                <div class="file-grid">
+                  <button class="file-card" data-lightbox data-caption="Work sample — CK Hutchison">
+                    <div class="img-slot"><span class="file-plus">+</span></div>
+                    <div class="file-label">Add a work sample</div>
+                  </button>
+                </div>
+              </div>
+
+              <div class="exp-panel" data-panel="cert" hidden>
+                <div class="single-file-wrap">
+                  <button class="file-card" data-lightbox data-caption="Certificate of Completion — CK Hutchison">
+                    <div class="img-slot"><span class="file-plus">+</span></div>
+                    <div class="file-label">Add certificate image</div>
+                  </button>
+                  <div class="file-download-row">
+                    <a class="file-download" href="#" data-pdf-placeholder>↓ Attach certificate PDF</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exp-panel" data-panel="ref" hidden>
+                <div class="single-file-wrap">
+                  <button class="file-card" data-lightbox data-caption="Reference Letter — CK Hutchison">
+                    <div class="img-slot"><span class="file-plus">+</span></div>
+                    <div class="file-label">Add reference letter</div>
+                  </button>
+                  <div class="file-download-row">
+                    <a class="file-download" href="#" data-pdf-placeholder>↓ Attach letter PDF</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          </div>
+        </div>
+        <button class="exp-big-arrow prev" id="expPrev" aria-label="Previous internship">‹</button>
+        <button class="exp-big-arrow next" id="expNext" aria-label="Next internship">›</button>
+      </div>
+
+      <div class="exp-slide-nav reveal">
+        <div class="exp-slide-dots" id="expDots"></div>
+        <div class="exp-slide-counter"><b id="expCurrent">01</b> / <span id="expTotal">05</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox-overlay" id="lightbox">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <div class="lightbox-media" id="lightboxMedia"></div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <h2>Let's talk about sustainable finance, fintech, or the next step.</h2>
+      <div class="contact-list">
+        <a href="mailto:you@example.com">you@example.com</a>
+        <a href="#">linkedin.com/in/yourname</a>
+        <a href="#">Download CV (PDF)</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 [YOUR NAME]</span>
+      <span>HONG KONG SAR</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ---- Keep --nav-h in sync with the real header height, so in-page
+     nav links land right under the header instead of leaving a gap
+     (or cutting into) each section's own top padding. ---- */
+  (function(){
+    var header = document.querySelector('header.site-nav');
+    function setNavHeight(){
+      if (header) document.documentElement.style.setProperty('--nav-h', header.getBoundingClientRect().height + 'px');
+    }
+    setNavHeight();
+    window.addEventListener('resize', setNavHeight);
+    if ('fonts' in document) { document.fonts.ready.then(setNavHeight); }
+    window.addEventListener('load', setNavHeight);
+  })();
+
+  if ('IntersectionObserver' in window) {
+    var revealEls = document.querySelectorAll('.reveal');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---- Exp detail tabs (skills / work / certificate / reference) ---- */
+  document.querySelectorAll('.exp-tabs').forEach(function(tabGroup){
+    var slide = tabGroup.closest('.exp-slide');
+    tabGroup.querySelectorAll('.exp-tab').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        tabGroup.querySelectorAll('.exp-tab').forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+        btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+        var target = btn.getAttribute('data-tab');
+        slide.querySelectorAll('.exp-panel').forEach(function(p){
+          p.hidden = p.getAttribute('data-panel') !== target;
+        });
+        if (typeof window.__expSetHeight === 'function') requestAnimationFrame(window.__expSetHeight);
+      });
+    });
+  });
+
+  /* ---- Lightbox: opens any card/photo-slide that already has a real <img> inside it. ---- */
+  var lightbox = document.getElementById('lightbox');
+  var lightboxMedia = document.getElementById('lightboxMedia');
+  var lightboxCaption = document.getElementById('lightboxCaption');
+
+  function openLightbox(card){
+    var img = card.querySelector('img');
+    var caption = card.getAttribute('data-caption') || '';
+    lightboxMedia.innerHTML = '';
+    if (img) {
+      var clone = img.cloneNode(true);
+      lightboxMedia.appendChild(clone);
+      lightboxCaption.innerHTML = '<b>' + caption + '</b>';
+    } else {
+      lightboxMedia.innerHTML = '<div class="img-slot" style="aspect-ratio:16/9;width:100%;">No file added yet</div>';
+      lightboxCaption.innerHTML = '<b>' + caption + '</b> — drop an image into this slot to preview it here.';
+    }
+    lightbox.classList.add('open');
+  }
+  function closeLightbox(){ lightbox.classList.remove('open'); lightboxMedia.innerHTML=''; }
+
+  function wireLightbox(card){
+    card.addEventListener('click', function(e){
+      e.preventDefault();
+      var pdfAttr = card.getAttribute('data-pdf');
+      if (pdfAttr) { window.open(pdfAttr, '_blank'); return; }
+      openLightbox(card);
+    });
+  }
+  document.querySelectorAll('.file-card[data-lightbox]').forEach(wireLightbox);
+
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function(e){ if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLightbox(); });
+
+  /* PDF placeholder links: prevent dead-jump, just hint at the swap */
+  document.querySelectorAll('[data-pdf-placeholder]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      alert('Set href="your-file.pdf" on this link (and remove data-pdf-placeholder) to make it a real download.');
+    });
+  });
+
+  /* ============================================================
+     Per-internship photo carousel: give each .exp-slide-photo its
+     own sliding track, arrows, dots, caption and light autoplay.
+     ============================================================ */
+  document.querySelectorAll('.exp-slide-photo').forEach(function(photoWrap){
+    var slide = photoWrap.closest('.exp-slide');
+    var caption = slide.getAttribute('data-caption') || '';
+    var role = slide.getAttribute('data-role') || '';
+    var company = slide.getAttribute('data-company') || '';
+    var track = photoWrap.querySelector('.exp-photo-track');
+    var slides = Array.prototype.slice.call(track.children);
+    var prevBtn = photoWrap.querySelector('.exp-photo-arrow.prev');
+    var nextBtn = photoWrap.querySelector('.exp-photo-arrow.next');
+    var dotsWrap = photoWrap.querySelector('.exp-photo-dots');
+    var captionEl = photoWrap.querySelector('.exp-photo-caption');
+    var idx = 0;
+    var timer = null;
+
+    if (captionEl) captionEl.textContent = role && company ? (role + ' \u2014 ' + company) : (role || company);
+
+    slides.forEach(function(s, i){
+      s.setAttribute('data-caption', caption + ' — photo ' + (i + 1));
+      wireLightbox(s);
+      var dot = document.createElement('button');
+      dot.className = 'exp-photo-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Show photo ' + (i + 1));
+      dot.addEventListener('click', function(e){ e.stopPropagation(); go(i); restart(); });
+      dotsWrap.appendChild(dot);
+    });
+    var dots = Array.prototype.slice.call(dotsWrap.children);
+
+    if (slides.length <= 1) {
+      prevBtn.style.display = 'none';
+      nextBtn.style.display = 'none';
+      dotsWrap.style.display = 'none';
+    }
+
+    function go(i){
+      idx = (i + slides.length) % slides.length;
+      track.style.transform = 'translateX(-' + (100 * idx) + '%)';
+      dots.forEach(function(d, di){ d.classList.toggle('active', di === idx); });
+    }
+
+    function restart(){
+      if (timer) clearInterval(timer);
+      if (slides.length > 1) timer = setInterval(function(){ go(idx + 1); }, 4800);
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', function(e){ e.stopPropagation(); go(idx - 1); restart(); });
+    if (nextBtn) nextBtn.addEventListener('click', function(e){ e.stopPropagation(); go(idx + 1); restart(); });
+    photoWrap.addEventListener('mouseenter', function(){ if (timer) clearInterval(timer); });
+    photoWrap.addEventListener('mouseleave', restart);
+
+    go(0);
+    restart();
+  });
+
+  /* ============================================================
+     Internship-to-internship slider: turns each .exp-slide into a
+     full "page" you move between with arrows, dots or the company
+     pills, sized so the frame animates to fit whichever page is open.
+     ============================================================ */
+  (function(){
+    var viewport = document.getElementById('expViewport');
+    var track = document.getElementById('expTrack');
+    var slides = Array.prototype.slice.call(track.children);
+    var jumpWrap = document.getElementById('expJump');
+    var dotsWrap = document.getElementById('expDots');
+    var currentEl = document.getElementById('expCurrent');
+    var totalEl = document.getElementById('expTotal');
+    var prevBtn = document.getElementById('expPrev');
+    var nextBtn = document.getElementById('expNext');
+    var current = 0;
+
+    totalEl.textContent = String(slides.length).padStart(2, '0');
+
+    slides.forEach(function(slide, i){
+      var num = String(i + 1).padStart(2, '0');
+
+      var pill = document.createElement('button');
+      pill.className = 'exp-jump-btn' + (i === 0 ? ' active' : '');
+      pill.innerHTML = '<span class="num">' + num + '</span><span class="co">' + (slide.getAttribute('data-company') || ('Role ' + num)) + '</span>';
+      pill.addEventListener('click', function(){ goTo(i); });
+      jumpWrap.appendChild(pill);
+
+      var dot = document.createElement('button');
+      dot.className = 'exp-slide-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Go to internship ' + num);
+      dot.addEventListener('click', function(){ goTo(i); });
+      dotsWrap.appendChild(dot);
+    });
+    var pills = Array.prototype.slice.call(jumpWrap.children);
+    var dots = Array.prototype.slice.call(dotsWrap.children);
+
+    function setHeight(){
+      viewport.style.height = slides[current].offsetHeight + 'px';
+    }
+    window.__expSetHeight = setHeight;
+
+    window.__expGoTo = function(id){
+      var idx = -1;
+      slides.forEach(function(s, i){ if (s.id === id) idx = i; });
+      if (idx === -1) return false;
+      goTo(idx);
+      return true;
+    };
+
+    function goTo(i){
+      current = (i + slides.length) % slides.length;
+      track.style.transform = 'translateX(-' + (100 * current) + '%)';
+      pills.forEach(function(p, idx){ p.classList.toggle('active', idx === current); });
+      dots.forEach(function(d, idx){ d.classList.toggle('active', idx === current); });
+      slides.forEach(function(s, idx){ s.setAttribute('aria-hidden', idx === current ? 'false' : 'true'); });
+      currentEl.textContent = String(current + 1).padStart(2, '0');
+      requestAnimationFrame(setHeight);
+    }
+
+    prevBtn.addEventListener('click', function(){ goTo(current - 1); });
+    nextBtn.addEventListener('click', function(){ goTo(current + 1); });
+
+    document.addEventListener('keydown', function(e){
+      var rect = viewport.getBoundingClientRect();
+      var inView = rect.top < window.innerHeight && rect.bottom > 0;
+      if (!inView) return;
+      if (e.key === 'ArrowRight') goTo(current + 1);
+      if (e.key === 'ArrowLeft') goTo(current - 1);
+    });
+
+    /* swipe to move between internship pages */
+    var touchStartX = null;
+    viewport.addEventListener('touchstart', function(e){ touchStartX = e.touches[0].clientX; }, { passive: true });
+    viewport.addEventListener('touchend', function(e){
+      if (touchStartX === null) return;
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 55) { dx < 0 ? goTo(current + 1) : goTo(current - 1); }
+      touchStartX = null;
+    }, { passive: true });
+
+    window.addEventListener('resize', setHeight);
+    if ('fonts' in document) { document.fonts.ready.then(setHeight); }
+    window.addEventListener('load', setHeight);
+
+    goTo(0);
+  })();
+
+  /* ---- Timeline dots: jump straight to the matching internship page below ---- */
+  document.querySelectorAll('.exp-node').forEach(function(node){
+    node.addEventListener('click', function(e){
+      var id = (node.getAttribute('href') || '').replace('#', '');
+      if (typeof window.__expGoTo === 'function' && window.__expGoTo(id)) {
+        e.preventDefault();
+        var target = document.getElementById('experience-detail');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
